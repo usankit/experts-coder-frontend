@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { api } from "./api";
+import { api, API_BASE_URL } from "./api";
 const STATUS = ["New","Contacted","In Discussion","Proposal Sent","Converted","Rejected","Archived"];
 
 export default function Admin() {
@@ -16,7 +16,7 @@ export default function Admin() {
     <button>Sign in</button><p className="err">{err}</p></form>;
   return <main>
     <h2>Experts Coder dashboard</h2>
-    <p><button onClick={load}>Refresh</button> <a href="/api/admin/export">Export CSV</a> <button onClick={() => api("/api/admin/logout", {}).then(() => setData(null))}>Log out</button></p>
+    <p><button onClick={load}>Refresh</button> <a href={`${API_BASE_URL}/api/admin/export`}>Export CSV</a> <button onClick={() => api("/api/admin/logout", {}).then(() => setData(null))}>Log out</button></p>
     <div className="grid">{[["Page views",data.views],["Unique visitors",data.unique],["Enquiries",data.total],["New",data.new]].map(([k,v]) => <article key={k}><h1>{v}</h1>{k}</article>)}</div>
     
     <h3>Enquiries</h3>
