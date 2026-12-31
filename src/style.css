@@ -41,6 +41,21 @@ textarea { resize: vertical; }
 label { display: block; margin-bottom: 12px; font-size: 14px; }
 .login { max-width: 420px; margin: 12vh auto; }
 .login button { width: 100%; }
+.password-input { position: relative; display: block; }
+.password-input input { padding-right: 48px; }
+.login .password-toggle {
+  position: absolute;
+  top: 0;
+  right: 4px;
+  width: 40px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: #aebddd;
+  background: transparent;
+}
+.login .password-toggle:hover { color: #fff; background: transparent; }
 .glow {
   background: #121a2b;
   border: 1px solid rgba(109, 140, 255, 0.45);

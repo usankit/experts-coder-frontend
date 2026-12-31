@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 import { api, API_BASE_URL } from "./api";
 const STATUS = ["New","Contacted","In Discussion","Proposal Sent","Converted","Rejected","Archived"];
 
 export default function Admin() {
   const [data, setData] = useState(null), [err, setErr] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const load = () => api("/api/admin/data").then(setData).catch(() => setData(null));
   useEffect(() => { load(); }, []);
   async function login(e) {
@@ -12,8 +14,22 @@ export default function Admin() {
     catch (x) { setErr(x.message); }
   }
   if (!data) return <form className="glow login" onSubmit={login}><h2>Sign in</h2>
-    <label>Username<input name="username" required/></label><label>Password<input name="password" type="password" required/></label>
-    <button>Sign in</button><p className="err">{err}</p></form>;
+    <label>Username<input name="username" autoComplete="username" required/></label>
+    <label>Password
+      <span className="password-input">
+        <input name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" required/>
+        <button
+          type="button"
+          className="password-toggle"
+          aria-label={showPassword ? "Hide password" : "Show password"}
+          aria-pressed={showPassword}
+          onClick={() => setShowPassword(value => !value)}
+        >
+          {showPassword ? <EyeOff size={18} aria-hidden="true"/> : <Eye size={18} aria-hidden="true"/>}
+        </button>
+      </span>
+    </label>
+    <button type="submit">Sign in</button><p className="err">{err}</p></form>;
   return <main>
     <h2>Experts Coder dashboard</h2>
     <p><button onClick={load}>Refresh</button> <a href={`${API_BASE_URL}/api/admin/export`}>Export CSV</a> <button onClick={() => api("/api/admin/logout", {}).then(() => setData(null))}>Log out</button></p>
