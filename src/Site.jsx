@@ -27,6 +27,8 @@ export default function Site() {
     document.title = seo.title;
     const description = document.querySelector('meta[name="description"]');
     if (description) description.setAttribute("content", seo.description);
+    const keywords = document.querySelector('meta[name="keywords"]');
+    if (keywords) keywords.setAttribute("content", seo.keywords);
   }, []);
 
   useEffect(() => {

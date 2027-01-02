@@ -9,9 +9,11 @@ export const company = {
 };
 
 export const seo = {
-  title: "Experts Coder | Software & Web Development Agency",
+  title: "Experts Coder | Web & Software Development Company in Mumbai",
   description:
-    "Experts Coder designs and builds websites, web applications, and digital products that help businesses grow. UI/UX, frontend, backend, e-commerce, and support after launch.",
+    "Experts Coder is a Mumbai-based web and software development company building business websites, custom web applications, e-commerce stores, UI/UX, and AI automation for businesses in India and worldwide.",
+  keywords:
+    "web development company Mumbai, website development Mumbai, software development company India, custom web application development, e-commerce development, UI/UX design, AI business automation, website design agency, Experts Coder",
 };
 
 export const contact = {
